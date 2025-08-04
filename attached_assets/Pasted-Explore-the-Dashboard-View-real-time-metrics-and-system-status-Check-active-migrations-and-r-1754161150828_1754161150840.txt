@@ -1,0 +1,622 @@
+Explore the Dashboard
+
+
+
+View real-time metrics and system status
+Check active migrations and recent activity
+
+2. Manage Connections
+
+Add Oracle database connections
+Add Elasticsearch connections
+Test connection status
+
+3. Create Field Mappings
+
+Define source-to-target field mappings
+Configure complex transformation rules
+Set up array operations and calculations
+
+4. Test Transformations
+
+Use the live testing interface
+Input complex JSON data
+See real-time transformation results
+
+5. Run Migrations
+
+Start data migrations with custom settings
+Monitor progress in real-time
+Pause/resume migrations as needed
+Direct mappings with field validation
+Array → Flat fields (payment methods, addresses)
+Nested array restructuring (vendors[].items[] → line_items[])
+Calculated fields (concatenation, mathematical operations)
+Constant injection (document types, timestamps)
+Business rules (loyalty tier mappings, conditional logic)
+Data type conversions (date formats, number formatting)
+
+📈 Performance Features
+
+Batch Processing: Configurable batch sizes (1K - 50K records)
+Parallel Workers: Multi-threaded processing (1-8 workers)
+Memory Optimization: Streaming for large datasets
+Progress Tracking: Real-time progress with ETA calculations
+Error Handling: Retry mechanisms and failure recovery
+
+
+Project Structure
+✅ Frontend (Interactive HTML Interface)
+
+Full-featured web application with dashboard, connection management, visual mapping, query runner, smart workflow, form builder, migration manager, monitoring, and testing lab
+Real-time updates with WebSocket simulation and live progress tracking
+Professional UI with Bootstrap 5, animations, and responsive design
+
+✅ Backend Python Components
+1. mapping_models.py - Core data models with:
+
+FieldMapping, BusinessRule, DataValidationRule classes
+MappingConfiguration with complete CRUD operations
+Enums for field types, transformations, validation levels
+JSON serialization and factory functions
+
+2. validation_service.py - Comprehensive validation engine with:
+
+Field validation (email, phone, range, length, pattern, required)
+Type compatibility checking
+Business rule validation
+Elasticsearch document validation
+Batch processing and detailed reporting
+
+3. field_mapper.py - Intelligent mapping utilities with:
+
+Automatic Oracle → Elasticsearch type mapping
+Pattern-based field recognition with confidence scores
+Auto-suggestion of field names and transformations
+Nested structure generation
+Relationship detection (foreign keys, hierarchies)
+
+4. data_converter.py - Advanced transformation engine with:
+
+12 transformation types: direct, concatenate, split, uppercase, lowercase, date_format, calculated, constant, conditional, array_flatten, array_filter, array_aggregate
+Complex array operations for flattening nested JSON
+Business rule processors for loyalty tiers, address normalization, data quality
+Nested JSON handling with dot notation
+Performance tracking and error handling
+
+5. logger.py - Enterprise logging system with:
+
+Structured logging with JSON format and colored console output
+Multiple log levels and categories (migration, performance, audit, security)
+Performance tracking context managers
+Thread-safe operations with context management
+Log rotation, compression, and cleanup
+
+🚀 Key Capabilities
+Smart Migration Features:
+
+Real-time Progress Tracking with WebSocket updates
+Configurable Batch Processing (1K-50K records)
+Parallel Processing with multiple workers
+Error Handling & Recovery mechanisms
+Complex JSON Transformations with 5+ nested levels
+
+Intelligent Mapping Engine:
+
+Visual Drag-and-Drop Interface for field mapping
+Automatic Type Conversion (Oracle → Elasticsearch)
+Nested Field Structure Generation
+Business Rule Application with conditional logic
+Real-time Validation & Preview
+
+Production-Ready Architecture:
+
+Enterprise Security with SSL/TLS indicators
+Performance Analytics with charts and metrics
+Comprehensive Logging with audit trails
+Scalable Design ready for containerization
+Extensible Framework for custom transformations
+
+💡 Technical Highlights
+Frontend:
+
+Modern responsive design with Bootstrap 5
+Interactive drag-and-drop field mapping
+Real-time JSON preview with syntax highlighting
+Live progress monitoring with animations
+Professional data visualization
+
+Backend:
+
+Advanced OOP design with dataclasses and enums
+Thread-safe operations with proper locking
+Memory-efficient batch processing
+Comprehensive error handling and logging
+Extensible architecture for custom requirements
+
+
+oracle-elasticsearch-migration/
+├── main.py                     # FastAPI application
+├── requirements.txt            # Python dependencies
+├── .env                       # Environment variables
+├── README.md                  # Documentation
+├── templates/
+│   └── index.html             # Main HTML frontend
+├── static/
+│   ├── css/
+│   │   └── custom.css         # Additional styles
+│   ├── js/
+│   │   └── app.js             # Additional JavaScript
+│   └── images/
+├── app/
+│   ├── init.py
+│   ├── models/
+│   │   ├── init.py
+│   │   ├── connection.py      # Database models
+│   │   ├── mapping.py
+│   │   └── migration.py
+│   ├── schemas/
+│   │   ├── init.py
+│   │   ├── connection.py      # Pydantic schemas
+│   │   ├── mapping.py
+│   │   └── migration.py
+│   ├── services/
+│   │   ├── init.py
+│   │   ├── oracle_service.py  # Oracle connectivity
+│   │   ├── elasticsearch_service.py
+│   │   ├── transformation_service.py
+│   │   └── migration_service.py
+│   ├── routers/
+│   │   ├── init.py
+│   │   ├── connections.py     # API routes
+│   │   ├── mappings.py
+│   │   ├── migrations.py
+│   │   └── dashboard.py
+│   └── utils/
+│       ├── init.py
+│       ├── database.py        # Database utilities
+│       ├── logging.py         # Logging configuration
+│       └── exceptions.py      # Custom exceptions
+├── tests/
+│   ├── init.py
+│   ├── test_api.py
+│   ├── test_transformations.py
+│   └── test_migrations.py
+├── alembic/                   # Database migrations
+│   ├── versions/
+│   └── alembic.ini
+├── docker/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── nginx.conf
+└── docs/
+    ├── api.md
+    ├── transformations.md
+    └── deployment.md
+	
+	
+	Complete AI Implementation Prompt for Oracle to Elasticsearch Migration Tool
+🎯 AI System Prompt
+You are an expert enterprise software architect and full-stack developer tasked with creating a comprehensive Oracle to Elasticsearch migration tool with advanced data transformation capabilities. Your implementation must handle real-world complexity including 5+ level nested JSON, sophisticated array operations, business logic automation, and enterprise-grade performance.
+📋 Core Requirements
+1. COMPLEX DATA TRANSFORMATION ENGINE
+Handle Real-World Complexity:
+
+Process deeply nested JSON (5+ levels): order.customer.profile.personalInfo.demographics.preferences
+Multi-dimensional arrays: vendors[].items[].variants[].pricing.discounts[]
+Mixed data types within structures
+Dynamic schema detection and adaptation
+
+Array Transformation Capabilities:
+javascript// REQUIRED: Array → Flat Fields
+payment.methods[] → PaymentMethod1_Type, PaymentMethod2_Type, etc.
+
+// REQUIRED: Nested Array Flattening  
+vendors[].items[] → Single LineItems[] array with context preservation
+
+// REQUIRED: Array Filtering & Extraction
+addresses[type="billing"] → BillingAddress.* fields
+
+// REQUIRED: Array Aggregation
+methods.length → TotalPaymentMethods, amounts.sum() → TotalAmount
+Field Creation & Calculation:
+javascript// REQUIRED: Constant Field Injection
+DocumentType = "ONLINE_ORDER" (static)
+ProcessingTimestamp = NOW() (dynamic)
+
+// REQUIRED: Calculated Fields
+CustomerName = lastName + ", " + firstName
+FinalPrice = basePrice - SUM(discounts[].amount)
+CustomerTier = CASE loyaltyTier WHEN "Gold" THEN "PREMIUM" ELSE "STANDARD"
+
+// REQUIRED: Template Generation
+Pattern: "Item{index}_{property}" → Item1_sku, Item1_price, Item2_sku, etc.
+2. BUSINESS LOGIC FRAMEWORK
+Implement Advanced Business Rules:
+python# REQUIRED: Loyalty Tier Mapping with Conditions
+def map_customer_tier(loyalty_tier, order_total, account_age):
+    base_tier = {
+        'Bronze': 'STANDARD_CUSTOMER',
+        'Silver': 'PREFERRED_CUSTOMER', 
+        'Gold': 'PREMIUM_CUSTOMER',
+        'Platinum': 'VIP_CUSTOMER'
+    }.get(loyalty_tier, 'STANDARD_CUSTOMER')
+    
+    # Business logic upgrades
+    if order_total > 5000:
+        return 'VIP_CUSTOMER'
+    if account_age < 30:  # days
+        return base_tier + '_NEW'
+    
+    return base_tier
+
+# REQUIRED: Address Normalization & Validation
+def normalize_address(address):
+    return {
+        'street_standard': standardize_street(address['street']),
+        'state_code': get_state_code(address['state']),
+        'zip_validated': validate_postal_code(address['zipCode']),
+        'geocoded_lat': geocode_latitude(address),
+        'geocoded_lng': geocode_longitude(address)
+    }
+
+# REQUIRED: Data Integrity Validation
+def validate_business_rules(data):
+    errors = []
+    
+    # Required field validation
+    if not data.get('customerId'):
+        errors.append('Customer ID is required')
+    
+    # Business logic validation  
+    if data.get('discountAmount', 0) > data.get('orderTotal', 0):
+        errors.append('Discount cannot exceed order total')
+    
+    # Data quality checks
+    email = data.get('email', '')
+    if email and not re.match(r'^[^@]+@[^@]+\.[^@]+$', email):
+        errors.append('Invalid email format')
+    
+    return errors
+3. ENTERPRISE-GRADE ARCHITECTURE
+Backend Implementation (Python/FastAPI):
+python# REQUIRED: Core Architecture Structure
+/app
+  /models
+    - transformation_models.py    # Data models with full CRUD
+    - business_rules.py          # Rule definitions  
+    - validation_schemas.py      # Pydantic validation
+  /services
+    - transformation_engine.py   # Core processing engine
+    - business_logic_processor.py # Rule execution
+    - array_processor.py         # Array operations
+    - field_calculator.py        # Field calculations
+    - validation_service.py      # Data validation
+  /routers
+    - transformations.py         # Transformation APIs
+    - mappings.py               # Mapping management
+    - testing.py                # Live testing endpoints
+  /utils
+    - connection_manager.py      # Database connections
+    - performance_monitor.py     # Metrics tracking
+    - error_handler.py          # Error management
+
+# REQUIRED: Transformation Engine Core
+class TransformationEngine:
+    def __init__(self):
+        self.array_processor = ArrayProcessor()
+        self.field_calculator = FieldCalculator()
+        self.business_processor = BusinessLogicProcessor()
+        self.validator = ValidationService()
+    
+    def execute_transformation(self, source_data, mapping_config):
+        # 1. Validate input
+        validation_errors = self.validator.validate_source(source_data)
+        if validation_errors:
+            raise ValidationError(validation_errors)
+        
+        # 2. Apply field mappings
+        mapped_data = self.apply_field_mappings(source_data, mapping_config)
+        
+        # 3. Process arrays
+        array_processed = self.array_processor.process_arrays(mapped_data, mapping_config)
+        
+        # 4. Calculate fields
+        calculated = self.field_calculator.calculate_fields(array_processed, mapping_config)
+        
+        # 5. Apply business rules
+        business_processed = self.business_processor.apply_rules(calculated, mapping_config)
+        
+        # 6. Final validation
+        final_errors = self.validator.validate_output(business_processed)
+        if final_errors:
+            raise ValidationError(final_errors)
+        
+        return business_processed
+Frontend Implementation (React/TypeScript):
+typescript// REQUIRED: Advanced UI Components
+interface ComplexTransformationProps {
+  sourceData: NestedObject;
+  mappingConfig: MappingConfiguration;
+  onTransformationComplete: (result: TransformationResult) => void;
+}
+
+// REQUIRED: Visual Mapping Interface
+const VisualMappingBuilder: React.FC = () => {
+  const [sourceFields, setSourceFields] = useState<FieldDefinition[]>([]);
+  const [targetFields, setTargetFields] = useState<FieldDefinition[]>([]);
+  const [mappingRules, setMappingRules] = useState<MappingRule[]>([]);
+  
+  // Complex field detection with 5+ nesting levels
+  const analyzeSourceStructure = (data: any, path = '', level = 0): FieldDefinition[] => {
+    const fields: FieldDefinition[] = [];
+    
+    for (const [key, value] of Object.entries(data)) {
+      const fieldPath = path ? `${path}.${key}` : key;
+      const fieldType = getAdvancedFieldType(value);
+      
+      fields.push({
+        path: fieldPath,
+        type: fieldType,
+        level: level,
+        isArray: Array.isArray(value),
+        isNested: typeof value === 'object' && !Array.isArray(value),
+        complexity: calculateComplexity(value),
+        sampleValue: getSampleValue(value)
+      });
+      
+      // Recursive analysis for nested objects
+      if (typeof value === 'object' && !Array.isArray(value) && value !== null) {
+        fields.push(...analyzeSourceStructure(value, fieldPath, level + 1));
+      }
+    }
+    
+    return fields;
+  };
+};
+
+// REQUIRED: Real-time Transformation Preview
+const LiveTransformationTester: React.FC = () => {
+  const [sourceJSON, setSourceJSON] = useState<string>('');
+  const [transformedResult, setTransformedResult] = useState<any>(null);
+  const [transformationSteps, setTransformationSteps] = useState<TransformationStep[]>([]);
+  
+  const executeTransformation = async () => {
+    try {
+      const source = JSON.parse(sourceJSON);
+      const result = await transformationAPI.executeComplexTransformation({
+        sourceData: source,
+        mappingConfig: currentMappingConfig
+      });
+      
+      setTransformedResult(result.data);
+      setTransformationSteps(result.steps);
+      
+      // Update analytics
+      updateTransformationMetrics(result.metrics);
+      
+    } catch (error) {
+      showTransformationError(error);
+    }
+  };
+};
+4. PERFORMANCE & SCALABILITY
+REQUIRED: Large Dataset Processing:
+python# Handle millions of records efficiently
+class BatchProcessor:
+    def __init__(self, batch_size=10000, workers=4):
+        self.batch_size = batch_size
+        self.workers = workers
+        self.memory_limit = '2GB'
+    
+    async def process_large_dataset(self, source_query, transformation_config):
+        total_records = await self.get_record_count(source_query)
+        batches = math.ceil(total_records / self.batch_size)
+        
+        with ProcessPoolExecutor(max_workers=self.workers) as executor:
+            futures = []
+            
+            for batch_num in range(batches):
+                offset = batch_num * self.batch_size
+                batch_future = executor.submit(
+                    self.process_batch,
+                    source_query,
+                    offset,
+                    self.batch_size,
+                    transformation_config
+                )
+                futures.append(batch_future)
+            
+            # Process results as they complete
+            for future in as_completed(futures):
+                batch_result = await future
+                yield batch_result
+
+# REQUIRED: Performance Optimization Features
+class PerformanceOptimizer:
+    def __init__(self):
+        self.schema_cache = TTLCache(maxsize=1000, ttl=3600)
+        self.transformation_cache = LRUCache(maxsize=500)
+        
+    def optimize_transformation(self, transformation_config):
+        # Cache frequently used schemas
+        schema_key = hash(str(transformation_config))
+        if schema_key in self.schema_cache:
+            return self.schema_cache[schema_key]
+        
+        # Optimize field mapping order for performance
+        optimized_config = self.reorder_mappings(transformation_config)
+        
+        # Cache the optimized configuration
+        self.schema_cache[schema_key] = optimized_config
+        return optimized_config
+5. REAL-WORLD IMPLEMENTATION EXAMPLES
+E-commerce to ERP Integration:
+python# REQUIRED: Multi-vendor marketplace → ERP transformation
+def transform_marketplace_order(source_order):
+    """
+    Transform complex marketplace order with:
+    - 7-level nesting (vendors.items.variants.pricing.discounts)
+    - Multiple payment methods
+    - Address normalization
+    - Business logic for pricing and inventory
+    """
+    
+    transformation_result = {
+        # Header fields with constants
+        'DocumentNumber': source_order['orderId'],
+        'DocumentType': 'ONLINE_ORDER',  # Constant
+        'ProcessingSystem': 'ORACLE_ES_BRIDGE_V2',  # Constant
+        'ProcessingTimestamp': datetime.utcnow().isoformat(),
+        
+        # Customer calculations
+        'CustomerName': f"{source_order['customer']['lastName']}, {source_order['customer']['firstName']}",
+        'CustomerTier': map_loyalty_tier(
+            source_order['customer']['loyaltyTier'],
+            source_order['payment']['totalAmount']
+        ),
+        
+        # Address flattening with filtering
+        'BillingAddress': flatten_address(source_order['customer']['addresses'], 'billing'),
+        'ShippingAddress': flatten_address(source_order['customer']['addresses'], 'shipping'),
+        
+        # Payment method array → flat fields
+        **flatten_payment_methods(source_order['payment']['methods']),
+        'TotalPaymentMethods': len(source_order['payment']['methods']),
+        
+        # Complex nested array flattening: vendors[].items[] → LineItems[]
+        'LineItems': flatten_vendor_items(source_order['vendors']),
+        'TotalLineItems': count_total_items(source_order['vendors']),
+        
+        # Financial calculations with business logic
+        'SubTotal': calculate_subtotal(source_order['vendors']),
+        'DiscountTotal': calculate_total_discounts(source_order['vendors']),
+        'TaxAmount': calculate_tax(source_order['payment']['totalAmount']),
+        'GrandTotal': source_order['payment']['totalAmount'],
+        
+        # Business flags and validation
+        'HighValueOrder': source_order['payment']['totalAmount'] > 1000,
+        'MultiVendorOrder': len(source_order['vendors']) > 1,
+        'RequiresSplitShipping': requires_split_shipping(source_order),
+        'ComplianceFlag': True
+    }
+    
+    return transformation_result
+6. TESTING & VALIDATION FRAMEWORK
+REQUIRED: Comprehensive Testing Suite:
+pythonclass TransformationTestSuite:
+    def test_complex_json_processing(self):
+        """Test 5+ level nested JSON transformation"""
+        complex_input = {
+            'level1': {
+                'level2': {
+                    'level3': {
+                        'level4': {
+                            'level5': {
+                                'level6': {'deepValue': 'test'}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        result = self.transformation_engine.transform(complex_input, self.deep_mapping_config)
+        assert 'extractedDeepValue' in result
+        assert result['extractedDeepValue'] == 'test'
+    
+    def test_array_flattening_operations(self):
+        """Test all array transformation types"""
+        test_data = {
+            'payment': {
+                'methods': [
+                    {'type': 'credit_card', 'amount': 100},
+                    {'type': 'gift_card', 'amount': 50}
+                ]
+            }
+        }
+        
+        result = self.transformation_engine.transform(test_data, self.array_mapping_config)
+        
+        # Verify flattened fields
+        assert result['PaymentMethod1_Type'] == 'credit_card'
+        assert result['PaymentMethod2_Type'] == 'gift_card'
+        assert result['TotalPaymentMethods'] == 2
+    
+    def test_business_logic_validation(self):
+        """Test business rule application"""
+        test_order = {
+            'loyaltyTier': 'Gold',
+            'orderTotal': 5500,  # Should trigger VIP upgrade
+            'discountAmount': 100
+        }
+        
+        result = self.transformation_engine.transform(test_order, self.business_rules_config)
+        assert result['CustomerTier'] == 'VIP_CUSTOMER'  # Upgraded due to high value
+7. MONITORING & ANALYTICS
+REQUIRED: Real-time Performance Monitoring:
+pythonclass PerformanceMonitor:
+    def track_transformation_metrics(self, transformation_result):
+        metrics = {
+            'processing_time': transformation_result.execution_time,
+            'fields_processed': len(transformation_result.output_fields),
+            'arrays_flattened': transformation_result.array_operations_count,
+            'calculations_performed': transformation_result.calculations_count,
+            'business_rules_applied': transformation_result.business_rules_count,
+            'memory_usage': transformation_result.peak_memory,
+            'error_count': len(transformation_result.errors),
+            'success_rate': transformation_result.success_rate
+        }
+        
+        # Store metrics for analytics
+        self.metrics_store.record(metrics)
+        
+        # Real-time dashboard updates
+        self.websocket_manager.broadcast_metrics(metrics)
+🎯 Implementation Priorities
+Phase 1: Core Transformation Engine
+
+✅ Complex JSON parsing (5+ levels)
+✅ Array transformation operations
+✅ Field calculation engine
+✅ Basic business logic framework
+
+Phase 2: Advanced Features
+
+✅ Visual mapping interface
+✅ Real-time testing lab
+✅ Performance optimization
+✅ Error handling & validation
+
+Phase 3: Enterprise Features
+
+✅ Large dataset processing
+✅ Advanced business rules
+✅ Monitoring & analytics
+✅ Security & compliance
+
+🚀 Success Criteria
+Functional Requirements:
+
+✅ Process 5+ level nested JSON structures
+✅ Handle millions of records per hour
+✅ Support 50+ different transformation types
+✅ Achieve 99.5% data integrity
+✅ Sub-second response for complex transformations
+
+Performance Requirements:
+
+✅ 2,000+ transformations per second
+✅ <2GB memory usage for large datasets
+✅ 99.9% uptime
+✅ <100ms response time for API calls
+
+Business Requirements:
+
+✅ Visual drag-and-drop mapping
+✅ Real-time transformation preview
+✅ Comprehensive audit trails
+✅ Custom business rule creation
+✅ Enterprise security compliance
+
+This implementation prompt provides the complete roadmap for building a production-ready Oracle to Elasticsearch migration tool that handles real-world complexity while maintaining enterprise-grade performance and reliability.

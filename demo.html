@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle to Elasticsearch Migration Tool - Demo</title>
+    <meta name="description" content="Enterprise-grade Oracle to Elasticsearch migration tool with advanced data transformation capabilities">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .progress-animated {
+            background: linear-gradient(90deg, #3B82F6, #60A5FA, #3B82F6);
+            background-size: 200% 100%;
+            animation: progress-animation 2s linear infinite;
+        }
+        
+        @keyframes progress-animation {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .drag-demo {
+            transition: all 0.3s ease;
+        }
+        
+        .drag-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-database text-blue-600 text-2xl mr-3"></i>
+                    <h1 class="text-xl font-bold text-gray-900">Oracle to Elasticsearch Migration Tool</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                        <i class="fas fa-check-circle mr-1"></i>
+                        Python + React + SQLite
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <!-- Hero Section -->
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Enterprise Data Migration Platform</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Advanced Oracle to Elasticsearch migration tool with Python backend, React frontend, 
+                and SQLite database featuring visual field mapping and real-time transformation testing.
+            </p>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 fade-in">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg">
+                            <i class="fas fa-database text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Active Connections</p>
+                        <p class="text-2xl font-bold text-gray-900">2</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 fade-in">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg">
+                            <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Completed Migrations</p>
+                        <p class="text-2xl font-bold text-gray-900">1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 fade-in">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center w-12 h-12 bg-orange-100 rounded-lg">
+                            <i class="fas fa-clock text-orange-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Running Migrations</p>
+                        <p class="text-2xl font-bold text-gray-900">1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 fade-in">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-lg">
+                            <i class="fas fa-chart-line text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Records Migrated</p>
+                        <p class="text-2xl font-bold text-gray-900">200,000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Features Demo -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Field Mapping Demo -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                        <i class="fas fa-project-diagram mr-2 text-blue-600"></i>
+                        Visual Field Mapping
+                    </h3>
+                    <p class="text-sm text-gray-600 mt-1">Drag-and-drop interface with advanced transformations</p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-700 mb-3">Oracle Fields</h4>
+                            <div class="space-y-2">
+                                <div class="drag-demo bg-red-50 border border-red-200 rounded-lg p-3 cursor-move">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-medium text-red-900 text-sm">CUSTOMER_ID</div>
+                                            <div class="text-xs text-red-700">NUMBER(10)</div>
+                                        </div>
+                                        <i class="fas fa-grip-vertical text-red-400"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="drag-demo bg-red-50 border border-red-200 rounded-lg p-3 cursor-move">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-medium text-red-900 text-sm">FIRST_NAME</div>
+                                            <div class="text-xs text-red-700">VARCHAR2(50)</div>
+                                        </div>
+                                        <i class="fas fa-grip-vertical text-red-400"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="drag-demo bg-red-50 border border-red-200 rounded-lg p-3 cursor-move">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-medium text-red-900 text-sm">LOYALTY_TIER</div>
+                                            <div class="text-xs text-red-700">VARCHAR2(20)</div>
+                                        </div>
+                                        <i class="fas fa-grip-vertical text-red-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-700 mb-3">Active Mappings</h4>
+                            <div class="space-y-2">
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-medium text-blue-900 text-sm">CUSTOMER_ID</span>
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">Direct</span>
+                                    </div>
+                                    <div class="text-xs text-blue-700">→ customer.id</div>
+                                </div>
+                                
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-medium text-green-900 text-sm">FIRST_NAME + LAST_NAME</span>
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">Concat</span>
+                                    </div>
+                                    <div class="text-xs text-green-700">→ customer.fullName</div>
+                                </div>
+                                
+                                <div class="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-medium text-purple-900 text-sm">LOYALTY_TIER</span>
+                                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">Conditional</span>
+                                    </div>
+                                    <div class="text-xs text-purple-700">→ customer.tier</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Migration Demo -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                        <i class="fas fa-play-circle mr-2 text-green-600"></i>
+                        Live Migration Monitor
+                    </h3>
+                    <p class="text-sm text-gray-600 mt-1">Real-time migration progress and statistics</p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="border border-blue-200 bg-blue-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-medium text-gray-900">Customer Orders Migration</span>
+                            <span class="text-sm text-gray-600">78% complete</span>
+                        </div>
+                        
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-3">
+                            <div class="bg-blue-600 h-3 rounded-full progress-animated" style="width: 78%"></div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-600">Records:</span>
+                                <div class="font-medium">156,000 / 200,000</div>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Duration:</span>
+                                <div class="font-medium">15 min</div>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Throughput:</span>
+                                <div class="font-medium">2,345 rec/sec</div>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Errors:</span>
+                                <div class="font-medium text-red-600">12</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6 flex items-center">
+                <i class="fas fa-layer-group mr-2 text-indigo-600"></i>
+                Technology Stack
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white mb-4">
+                        <i class="fab fa-python text-3xl mb-2"></i>
+                        <div class="text-lg font-bold">Python Backend</div>
+                        <div class="text-sm opacity-90">FastAPI + SQLAlchemy</div>
+                    </div>
+                    <p class="text-sm text-gray-600">High-performance async API with advanced transformation engine</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white mb-4">
+                        <i class="fab fa-react text-3xl mb-2"></i>
+                        <div class="text-lg font-bold">React Frontend</div>
+                        <div class="text-sm opacity-90">TypeScript + Vite</div>
+                    </div>
+                    <p class="text-sm text-gray-600">Modern reactive UI with real-time updates and drag-and-drop</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white mb-4">
+                        <i class="fas fa-database text-3xl mb-2"></i>
+                        <div class="text-lg font-bold">SQLite Database</div>
+                        <div class="text-sm opacity-90">Lightweight & Efficient</div>
+                    </div>
+                    <p class="text-sm text-gray-600">Fast local development with easy deployment options</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transformation Types -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6 flex items-center">
+                <i class="fas fa-magic mr-2 text-purple-600"></i>
+                Advanced Transformation Engine
+            </h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="border border-blue-200 bg-blue-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-arrow-right text-blue-600 mr-2"></i>
+                        <span class="font-medium text-blue-900 text-sm">Direct Mapping</span>
+                    </div>
+                    <p class="text-xs text-blue-700">Copy field values as-is</p>
+                </div>
+                
+                <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-link text-green-600 mr-2"></i>
+                        <span class="font-medium text-green-900 text-sm">Concatenation</span>
+                    </div>
+                    <p class="text-xs text-green-700">Join multiple fields</p>
+                </div>
+                
+                <div class="border border-purple-200 bg-purple-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-calculator text-purple-600 mr-2"></i>
+                        <span class="font-medium text-purple-900 text-sm">Calculated</span>
+                    </div>
+                    <p class="text-xs text-purple-700">Mathematical formulas</p>
+                </div>
+                
+                <div class="border border-red-200 bg-red-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-code-branch text-red-600 mr-2"></i>
+                        <span class="font-medium text-red-900 text-sm">Conditional</span>
+                    </div>
+                    <p class="text-xs text-red-700">If-then-else logic</p>
+                </div>
+                
+                <div class="border border-indigo-200 bg-indigo-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-list text-indigo-600 mr-2"></i>
+                        <span class="font-medium text-indigo-900 text-sm">Array Flatten</span>
+                    </div>
+                    <p class="text-xs text-indigo-700">Flatten nested arrays</p>
+                </div>
+                
+                <div class="border border-pink-200 bg-pink-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-filter text-pink-600 mr-2"></i>
+                        <span class="font-medium text-pink-900 text-sm">Array Filter</span>
+                    </div>
+                    <p class="text-xs text-pink-700">Filter array elements</p>
+                </div>
+                
+                <div class="border border-gray-200 bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-font text-gray-600 mr-2"></i>
+                        <span class="font-medium text-gray-900 text-sm">Text Transform</span>
+                    </div>
+                    <p class="text-xs text-gray-700">Case conversion</p>
+                </div>
+                
+                <div class="border border-yellow-200 bg-yellow-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-calendar text-yellow-600 mr-2"></i>
+                        <span class="font-medium text-yellow-900 text-sm">Date Format</span>
+                    </div>
+                    <p class="text-xs text-yellow-700">Date formatting</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Start Guide -->
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl text-white p-8">
+            <h3 class="text-2xl font-bold mb-6 text-center">Quick Start Guide</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 mb-4">
+                        <i class="fas fa-play text-3xl mb-3"></i>
+                        <h4 class="font-bold text-lg">1. Start Application</h4>
+                    </div>
+                    <p class="text-sm opacity-90">Run <code class="bg-black bg-opacity-30 px-2 py-1 rounded">python start_app.py</code> to launch both backend and frontend</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 mb-4">
+                        <i class="fas fa-plug text-3xl mb-3"></i>
+                        <h4 class="font-bold text-lg">2. Configure Connections</h4>
+                    </div>
+                    <p class="text-sm opacity-90">Set up Oracle and Elasticsearch database connections in the Connections tab</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 mb-4">
+                        <i class="fas fa-rocket text-3xl mb-3"></i>
+                        <h4 class="font-bold text-lg">3. Create Mappings</h4>
+                    </div>
+                    <p class="text-sm opacity-90">Design field mappings with transformations and start your migration</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600">
+            <p>&copy; 2024 Oracle to Elasticsearch Migration Tool. Enterprise-grade data migration platform.</p>
+            <p class="mt-2 text-sm">Built with Python (FastAPI), React.js, and SQLite for maximum performance and flexibility.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add some interactive demo behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bars
+            const progressBars = document.querySelectorAll('.progress-animated');
+            progressBars.forEach(bar => {
+                let width = 0;
+                const targetWidth = parseInt(bar.style.width);
+                const interval = setInterval(() => {
+                    if (width >= targetWidth) {
+                        clearInterval(interval);
+                    } else {
+                        width += 2;
+                        bar.style.width = width + '%';
+                    }
+                }, 50);
+            });
+
+            // Add hover effects to drag demo items
+            const dragItems = document.querySelectorAll('.drag-demo');
+            dragItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) rotate(1deg)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotate(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
